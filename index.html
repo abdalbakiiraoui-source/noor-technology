@@ -1,32 +1,36 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a35">
-<meta name="description" content="NOOR TECHNOLOGY - تطبيقات وأدوات رقمية مفيدة">
-<title>NOOR TECHNOLOGY</title>
+<meta name="description" content="NOOR TECHNOLOGY - اكتشف التطبيقات والأدوات التقنية وحمّل مشاريعنا المنشورة.">
+<title>NOOR TECHNOLOGY | التطبيقات والتكنولوجيا</title>
 
 <style>
 :root {
   --bg:#071a35;
-  --light:#f4f7fb;
-  --text:#17263a;
   --blue:#0878ed;
   --cyan:#43e0e6;
+  --light:#f4f7fb;
+  --text:#17263a;
+  --muted:#718096;
   --border:#e1e8f0;
+  --white:#fff;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--light);
   color:var(--text);
 }
-a {text-decoration:none}
-header {
+a{text-decoration:none}
+button,input{font:inherit}
+header{
   position:sticky;
   top:0;
   z-index:100;
@@ -40,28 +44,28 @@ header {
   flex-wrap:wrap;
   box-shadow:0 4px 18px #0002;
 }
-.logo {font-size:23px;font-weight:900;color:white}
-.logo span {color:var(--cyan)}
-nav {display:flex;gap:17px;flex-wrap:wrap}
-nav a {color:white;font-size:14px}
-nav a:hover {color:var(--cyan)}
+.logo{font-size:23px;font-weight:900;color:white}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;font-size:14px}
+nav a:hover{color:var(--cyan)}
 
-.hero {
+.hero{
   background:linear-gradient(125deg,#071a35,#124d88,#087c9c);
   color:white;
   text-align:center;
   padding:95px 20px;
 }
-.hero h1 {font-size:clamp(32px,5vw,55px)}
-.hero h1 span {color:var(--cyan)}
-.hero p {
+.hero h1{font-size:clamp(30px,5vw,55px)}
+.hero h1 span{color:var(--cyan)}
+.hero p{
   color:#d4e7fa;
   font-size:18px;
   line-height:1.9;
-  max-width:680px;
+  max-width:700px;
   margin:20px auto 30px;
 }
-.button {
+.button{
   display:inline-block;
   background:var(--blue);
   color:white;
@@ -70,18 +74,21 @@ nav a:hover {color:var(--cyan)}
   font-weight:bold;
   transition:.25s;
 }
-.button:hover {background:#0868d5;transform:translateY(-3px)}
-
-.section {
+.button:hover{background:#0868d5;transform:translateY(-3px)}
+.button.secondary{
+  background:transparent;
+  border:1px solid #ffffff80;
+}
+.section{
   padding:70px 7%;
   max-width:1300px;
   margin:auto;
 }
-.section-title {text-align:center;margin-bottom:38px}
-.section-title h2 {font-size:30px}
-.section-title p {color:#718096;line-height:1.8}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:30px}
+.section-title p{color:var(--muted);line-height:1.8}
 
-.stats {
+.stats{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
   gap:18px;
@@ -89,21 +96,21 @@ nav a:hover {color:var(--cyan)}
   position:relative;
   padding:0 7%;
 }
-.stat {
+.stat{
   background:white;
   border-radius:15px;
   padding:24px;
   text-align:center;
   box-shadow:0 8px 25px #132b4810;
 }
-.stat strong {
+.stat strong{
   display:block;
   color:#1680d5;
-  font-size:28px;
+  font-size:25px;
 }
-.stat span {color:#718096;font-size:14px}
+.stat span{color:var(--muted);font-size:14px}
 
-.search {
+.search{
   display:block;
   width:min(100%,550px);
   margin:0 auto 22px;
@@ -111,15 +118,18 @@ nav a:hover {color:var(--cyan)}
   border:1px solid #dce4ef;
   border-radius:12px;
   font-size:16px;
+  outline:none;
+  background:white;
 }
-.filters {
+.search:focus{border-color:var(--blue)}
+.filters{
   display:flex;
   justify-content:center;
   gap:10px;
   flex-wrap:wrap;
   margin-bottom:35px;
 }
-.filter {
+.filter{
   padding:10px 18px;
   border:1px solid #dce4ef;
   border-radius:25px;
@@ -127,17 +137,17 @@ nav a:hover {color:var(--cyan)}
   color:#52647b;
   cursor:pointer;
 }
-.filter.active,.filter:hover {
+.filter.active,.filter:hover{
   background:var(--blue);
   color:white;
   border-color:var(--blue);
 }
-.apps {
+.apps{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:24px;
 }
-.app {
+.app{
   background:white;
   border:1px solid var(--border);
   border-radius:18px;
@@ -147,12 +157,12 @@ nav a:hover {color:var(--cyan)}
   display:flex;
   flex-direction:column;
 }
-.app:hover {
+.app:hover{
   transform:translateY(-5px);
   box-shadow:0 15px 35px #132b4820;
 }
-.app-top {display:flex;align-items:center;gap:15px}
-.app-icon {
+.app-top{display:flex;align-items:center;gap:15px}
+.app-icon{
   width:68px;
   height:68px;
   flex-shrink:0;
@@ -163,67 +173,77 @@ nav a:hover {color:var(--cyan)}
   font-size:30px;
   background:linear-gradient(135deg,#0878ed,#20cbd2);
 }
-.app h3 {margin:0 0 8px;font-size:17px}
-.tag {font-size:12px;color:#1680d5;font-weight:bold}
-.app p {
+.app h3{margin:0 0 8px;font-size:16px}
+.tag{font-size:12px;color:#1680d5;font-weight:bold}
+.tag.soon{color:#bd8614}
+.app p{
   color:#66758b;
   line-height:1.9;
   min-height:80px;
   flex:1;
 }
-.app-actions {display:flex;gap:10px;flex-wrap:wrap}
-.app-actions a {
+.app-actions{display:flex;gap:10px;flex-wrap:wrap}
+.app-actions a{
   padding:12px 15px;
   border-radius:8px;
   background:#eaf3ff;
   color:#1268bd;
   font-size:13px;
   font-weight:bold;
+  text-align:center;
 }
-.app-actions a.download {
+.app-actions a.download{
   background:var(--blue);
   color:white;
 }
-.app-actions a.download:hover {background:#0868d5}
-.app-actions a.disabled {
+.app-actions a.download:hover{background:#0868d5}
+.app-actions a.disabled{
   background:#f0f2f5;
   color:#788596;
-  pointer-events:none;
+  cursor:not-allowed;
+}
+.no-results{
+  grid-column:1/-1;
+  text-align:center;
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  color:var(--muted);
 }
 
-.features {
+.features{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:20px;
 }
-.feature {
+.feature{
   background:white;
   padding:25px;
   border-radius:15px;
   border:1px solid var(--border);
 }
-.feature-icon {font-size:32px}
-.feature p {color:#718096;line-height:1.8}
+.feature-icon{font-size:32px}
+.feature p{color:var(--muted);line-height:1.8}
 
-.about {
+.about{
   background:#eaf2fc;
   border-radius:20px;
   padding:40px;
   text-align:center;
   line-height:2;
 }
-.faq {max-width:850px;margin:auto}
-details {
+.faq{max-width:850px;margin:auto}
+details{
   background:white;
   padding:18px 22px;
   border-radius:12px;
   margin-bottom:12px;
   border:1px solid var(--border);
 }
-summary {font-weight:bold;cursor:pointer}
-details p {color:#66758b;line-height:1.9}
+summary{font-weight:bold;cursor:pointer}
+details p{color:#66758b;line-height:1.9}
 
-.policy {
+.policy{
   max-width:900px;
   margin:auto;
   background:white;
@@ -233,14 +253,28 @@ details p {color:#66758b;line-height:1.9}
   color:#66758b;
   line-height:2;
 }
-.contact {
+.contact{
   background:linear-gradient(125deg,#071a35,#124d88);
   color:white;
   text-align:center;
-  padding:60px 20px;
+  padding:65px 20px;
 }
-.contact p {color:#d4e7fa;line-height:1.9}
-footer {
+.contact p{color:#d4e7fa;line-height:1.9}
+.email-link{
+  display:inline-block;
+  color:var(--cyan);
+  font-size:18px;
+  font-weight:bold;
+  margin:15px 0 25px;
+  direction:ltr;
+}
+.contact-actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+footer{
   background:#041226;
   color:#c3d0df;
   padding:22px 7%;
@@ -250,17 +284,19 @@ footer {
   flex-wrap:wrap;
   font-size:13px;
 }
-footer a {color:#c3d0df}
-[hidden] {display:none!important}
+footer a{color:#c3d0df}
+footer a:hover{color:var(--cyan)}
+[hidden]{display:none!important}
 
-@media(max-width:650px) {
-  header {justify-content:center}
-  nav {justify-content:center;gap:12px}
-  nav a {font-size:12px}
-  .hero {padding:70px 18px}
-  .section {padding:50px 5%}
-  .about {padding:25px 18px}
-  footer {justify-content:center;text-align:center}
+@media(max-width:650px){
+  header{justify-content:center}
+  nav{justify-content:center;gap:12px}
+  nav a{font-size:12px}
+  .hero{padding:70px 18px}
+  .section{padding:50px 5%}
+  .about{padding:25px 18px}
+  .app-actions a{flex:1}
+  footer{justify-content:center;text-align:center}
 }
 </style>
 </head>
@@ -269,7 +305,8 @@ footer a {color:#c3d0df}
 
 <header>
   <a class="logo" href="#home">NOOR <span>TECHNOLOGY</span></a>
-  <nav>
+
+  <nav aria-label="القائمة الرئيسية">
     <a href="#home">الرئيسية</a>
     <a href="#apps">التطبيقات</a>
     <a href="#about">من نحن</a>
@@ -284,10 +321,12 @@ footer a {color:#c3d0df}
 <section class="hero" id="home">
   <h1>مرحباً بك في <span>NOOR TECHNOLOGY</span></h1>
   <p>
-    اكتشف تطبيقات وأدوات رقمية ومحتوى تقنياً يساعدك
-    على التعلم والإنجاز. نوفر روابط واضحة للتطبيقات المنشورة فعلياً.
+    اكتشف تطبيقات ومشاريع رقمية وأدوات تقنية تساعدك
+    على التعلم والإنجاز. نقدم لك روابط واضحة
+    للتطبيقات المنشورة ومحتوى تقنياً مفيداً.
   </p>
   <a class="button" href="#apps">استكشف التطبيقات</a>
+  <a class="button secondary" href="#contact">تواصل معنا</a>
 </section>
 
 <div class="stats">
@@ -296,19 +335,19 @@ footer a {color:#c3d0df}
     <span>تطبيق متاح حالياً</span>
   </div>
   <div class="stat">
-    <strong>100%</strong>
-    <span>روابط واضحة</span>
+    <strong>24/7</strong>
+    <span>الموقع متاح على الإنترنت</span>
   </div>
   <div class="stat">
-    <strong>متجاوب</strong>
-    <span>للهاتف والكمبيوتر</span>
+    <strong>100%</strong>
+    <span>روابط واضحة</span>
   </div>
 </div>
 
 <section class="section" id="apps">
   <div class="section-title">
     <h2>التطبيقات والأدوات</h2>
-    <p>اكتشف تطبيقات NOOR TECHNOLOGY</p>
+    <p>اكتشف مشاريع وتطبيقات NOOR TECHNOLOGY</p>
   </div>
 
   <input
@@ -327,7 +366,6 @@ footer a {color:#c3d0df}
 
   <div class="apps" id="appsGrid">
 
-    <!-- التطبيق المتاح فعلياً -->
     <article class="app" data-status="available">
       <div class="app-top">
         <div class="app-icon">☀</div>
@@ -338,8 +376,9 @@ footer a {color:#c3d0df}
       </div>
 
       <p>
-        دليل للتعرف على الطاقة المتجددة والطاقة الشمسية
-        ومبادئ الكهرباء وتطبيقاتها.
+        دليل تعليمي للتعرف على الطاقة المتجددة
+        والطاقة الشمسية ومبادئ الكهرباء
+        وتطبيقاتها المختلفة.
       </p>
 
       <div class="app-actions">
@@ -347,35 +386,36 @@ footer a {color:#c3d0df}
           class="download"
           href="https://github.com/abdalbakiiraoui-source/noor-technology/blob/main/app-release.apk?raw=true"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
+          download
         >
-          تحميل التطبيق APK ↓
+          تحميل APK ↓
         </a>
 
         <a
           href="https://github.com/abdalbakiiraoui-source/noor-technology"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
           GitHub
         </a>
       </div>
     </article>
 
-    <!-- تطبيقات مستقبلية بدون روابط وهمية -->
     <article class="app" data-status="soon">
       <div class="app-top">
         <div class="app-icon">📱</div>
         <div>
-          <h3>تطبيقات أخرى</h3>
-          <span class="tag">قريباً</span>
+          <h3>تطبيقات جديدة</h3>
+          <span class="tag soon">● قريباً</span>
         </div>
       </div>
       <p>
-        سيتم الإعلان عن التطبيقات الجديدة بعد اكتمالها ونشرها رسمياً.
+        مشاريع وتطبيقات جديدة سيتم الإعلان عنها
+        بعد اكتمال تطويرها ونشرها رسمياً.
       </p>
       <div class="app-actions">
-        <a class="disabled">غير متاح حالياً</a>
+        <a class="disabled" aria-disabled="true">غير متاح حالياً</a>
       </div>
     </article>
 
@@ -384,18 +424,23 @@ footer a {color:#c3d0df}
         <div class="app-icon">🧰</div>
         <div>
           <h3>أدوات رقمية</h3>
-          <span class="tag">قريباً</span>
+          <span class="tag soon">● قريباً</span>
         </div>
       </div>
       <p>
-        مشاريع وأدوات تقنية جديدة ستضاف إلى الموقع مستقبلاً.
+        أدوات تقنية ومشاريع تعليمية
+        ستضاف إلى الموقع مستقبلاً.
       </p>
       <div class="app-actions">
-        <a class="disabled">غير متاح حالياً</a>
+        <a class="disabled" aria-disabled="true">غير متاح حالياً</a>
       </div>
     </article>
 
   </div>
+
+  <p id="noResults" class="no-results" hidden aria-live="polite">
+    لا توجد تطبيقات مطابقة لبحثك.
+  </p>
 </section>
 
 <section class="section" id="about">
@@ -403,11 +448,15 @@ footer a {color:#c3d0df}
     <h2>من نحن</h2>
     <p>التقنية والمعرفة في متناول الجميع</p>
   </div>
+
   <div class="about">
-    NOOR TECHNOLOGY مساحة رقمية تهتم بتقديم التطبيقات
+    <strong>NOOR TECHNOLOGY</strong>
+    مساحة رقمية تهتم بتطوير التطبيقات
     والمشاريع التقنية والمحتوى التعليمي المبسط.
-    هدفنا تسهيل الوصول إلى أدوات مفيدة مع توفير معلومات
-    واضحة وروابط تحميل حقيقية.
+
+    هدفنا تسهيل الوصول إلى أدوات مفيدة
+    وتقديم تجربة استخدام سهلة مع روابط
+    واضحة للتطبيقات المنشورة.
   </div>
 </section>
 
@@ -416,21 +465,30 @@ footer a {color:#c3d0df}
     <h2>مميزات الموقع</h2>
     <p>تجربة بسيطة وواضحة</p>
   </div>
+
   <div class="features">
     <div class="feature">
       <div class="feature-icon">📱</div>
       <h3>تصميم متجاوب</h3>
-      <p>واجهة مناسبة للهواتف والكمبيوتر.</p>
+      <p>واجهة مناسبة للهواتف والأجهزة اللوحية والكمبيوتر.</p>
     </div>
+
     <div class="feature">
       <div class="feature-icon">🔎</div>
       <h3>البحث والتصفية</h3>
-      <p>ابحث عن التطبيقات واعرض المتاح منها.</p>
+      <p>ابحث عن التطبيقات واعرض المتاح منها بسهولة.</p>
     </div>
+
     <div class="feature">
       <div class="feature-icon">🔗</div>
       <h3>روابط واضحة</h3>
-      <p>روابط التحميل تخص الملفات المنشورة فعلياً.</p>
+      <p>روابط التحميل مرتبطة بالمشاريع المنشورة.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">✉️</div>
+      <h3>الدعم والتواصل</h3>
+      <p>يمكنك مراسلتنا مباشرة عبر البريد الإلكتروني.</p>
     </div>
   </div>
 </section>
@@ -439,22 +497,31 @@ footer a {color:#c3d0df}
   <div class="section-title">
     <h2>الأسئلة الشائعة</h2>
   </div>
+
   <div class="faq">
     <details>
       <summary>كيف أحمل التطبيق؟</summary>
-      <p>اضغط على زر تحميل التطبيق APK في بطاقة التطبيق.</p>
+      <p>اضغط على زر تحميل APK في بطاقة التطبيق للانتقال إلى ملف التحميل على GitHub.</p>
     </details>
+
+    <details>
+      <summary>هل التطبيق متوفر لأجهزة Android؟</summary>
+      <p>ملف APK مخصص لأجهزة Android المتوافقة.</p>
+    </details>
+
     <details>
       <summary>هل توجد تطبيقات أخرى؟</summary>
-      <p>ستضاف التطبيقات الجديدة بعد نشر ملفاتها الرسمية.</p>
+      <p>ستضاف التطبيقات الجديدة بعد اكتمال تطويرها ونشر ملفاتها الرسمية.</p>
     </details>
+
     <details>
       <summary>هل الموقع يعمل على الهاتف؟</summary>
-      <p>نعم، الموقع متوافق مع الهاتف والكمبيوتر.</p>
+      <p>نعم، الموقع متوافق مع الهواتف والكمبيوتر.</p>
     </details>
+
     <details>
-      <summary>هل أحتاج إلى حساب لتحميل التطبيق؟</summary>
-      <p>رابط الملف العام على GitHub يمكن عادةً تحميله دون حساب.</p>
+      <summary>كيف أتواصل مع NOOR TECHNOLOGY؟</summary>
+      <p>يمكنك مراسلتنا عبر البريد الإلكتروني الموجود في قسم تواصل معنا.</p>
     </details>
   </div>
 </section>
@@ -463,40 +530,83 @@ footer a {color:#c3d0df}
   <div class="section-title">
     <h2>سياسة الخصوصية</h2>
   </div>
+
   <div class="policy">
     <p>
-      هذا الموقع مخصص للتعريف بالتطبيقات وعرض روابطها.
-      لا يحتوي هذا الإصدار على نموذج تسجيل أو حقول لجمع البيانات الشخصية.
+      يهدف موقع NOOR TECHNOLOGY إلى التعريف
+      بالتطبيقات والمشاريع التقنية وتوفير روابطها.
     </p>
+
     <p>
-      عند الضغط على رابط التحميل، قد تنتقل إلى GitHub،
-      وتخضع زيارتك هناك لسياسة الخصوصية الخاصة به.
+      لا يحتوي هذا الإصدار على نظام تسجيل حسابات
+      أو نموذج لجمع البيانات الشخصية.
     </p>
+
     <p>
-      إذا أضيفت مستقبلاً خدمات تحليل أو إعلانات أو نماذج تواصل،
-      فسيتم تحديث هذه السياسة لتوضيح طريقة استخدامها.
+      عند استخدام رابط التحميل، قد تنتقل إلى
+      GitHub، وتخضع زيارتك هناك لسياسة الخصوصية
+      الخاصة بتلك الخدمة.
     </p>
+
+    <p>
+      يمكنك التواصل معنا عبر البريد الإلكتروني
+      وإرسال رسالة اختيارية. عند مراسلتنا،
+      سنستخدم المعلومات التي ترسلها للرد على استفسارك.
+    </p>
+
+    <p>
+      قد يتم تحديث سياسة الخصوصية عند إضافة
+      خدمات جديدة مثل الإعلانات أو التحليلات.
+    </p>
+
     <p><strong>آخر تحديث: 29 نوفمبر 2026</strong></p>
   </div>
 </section>
 
 <section class="contact" id="contact">
   <h2>تواصل معنا</h2>
+
   <p>
-    للاستفسارات والملاحظات حول التطبيقات،
-    ستتم إضافة وسيلة التواصل الرسمية هنا عند تحديدها.
+    هل لديك سؤال أو اقتراح أو ملاحظة؟
+    يسعدنا استقبال رسائلك.
   </p>
-  <span>NOOR TECHNOLOGY</span>
+
+  <a
+    class="email-link"
+    href="mailto:abdalbakiiraoui@gmail.com"
+  >
+    abdalbakiiraoui@gmail.com
+  </a>
+
+  <div class="contact-actions">
+    <a
+      class="button"
+      href="mailto:abdalbakiiraoui@gmail.com?subject=NOOR%20TECHNOLOGY"
+    >
+      ✉️ أرسل رسالة
+    </a>
+
+    <a
+      class="button secondary"
+      href="https://github.com/abdalbakiiraoui-source/noor-technology"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub
+    </a>
+  </div>
 </section>
 
 </main>
 
 <footer>
   <span>© 2026 NOOR TECHNOLOGY - جميع الحقوق محفوظة</span>
+
   <span>
     <a href="#home">الرئيسية</a> |
     <a href="#apps">التطبيقات</a> |
-    <a href="#privacy">الخصوصية</a>
+    <a href="#privacy">الخصوصية</a> |
+    <a href="#contact">التواصل</a>
   </span>
 </footer>
 
@@ -504,6 +614,7 @@ footer a {color:#c3d0df}
 const searchInput = document.getElementById('appSearch');
 const cards = [...document.querySelectorAll('.app')];
 const filterButtons = [...document.querySelectorAll('.filter')];
+const noResults = document.getElementById('noResults');
 
 let activeFilter = 'all';
 
@@ -526,19 +637,7 @@ function updateApps() {
     if (show) visible++;
   });
 
-  let message = document.getElementById('noResults');
-
-  if (!visible) {
-    if (!message) {
-      message = document.createElement('p');
-      message.id = 'noResults';
-      message.className = 'no-results';
-      message.textContent = 'لا توجد تطبيقات مطابقة لبحثك.';
-      document.getElementById('appsGrid').appendChild(message);
-    }
-  } else if (message) {
-    message.remove();
-  }
+  noResults.hidden = visible !== 0;
 }
 
 searchInput.addEventListener('input', updateApps);
@@ -548,12 +647,23 @@ filterButtons.forEach(button => {
     activeFilter = button.dataset.filter;
 
     filterButtons.forEach(item => {
-      item.classList.toggle('active', item === button);
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
     });
 
     updateApps();
   });
 });
+
+filterButtons.forEach(button => {
+  button.setAttribute(
+    'aria-pressed',
+    String(button.classList.contains('active'))
+  );
+});
+
+updateApps();
 </script>
 
 </body>
