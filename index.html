@@ -4,353 +4,665 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NOOR TECHNOLOGY - اكتشف تطبيقاتنا الرقمية وحمّلها بسهولة.">
 <meta name="theme-color" content="#071a35">
+<meta name="description" content="NOOR TECHNOLOGY - منصتك الرقمية لاكتشاف وتحميل التطبيقات والأدوات الذكية.">
+<meta name="keywords" content="NOOR TECHNOLOGY, تطبيقات, طاقة, كهرباء, Android, APK">
+<meta name="author" content="NOOR TECHNOLOGY">
 <title>NOOR TECHNOLOGY | متجر التطبيقات</title>
 
 <style>
-*{box-sizing:border-box}
 :root{
-  --bg:#071a35;
-  --panel:#102746;
-  --blue:#2388ff;
-  --cyan:#21c8d8;
-  --white:#f5f8ff;
-  --muted:#a9bad2;
+--bg:#071a35;
+--panel:#102746;
+--blue:#2388ff;
+--cyan:#21c8d8;
+--white:#fff;
+--muted:#a9bad2;
+--light:#f3f6fb;
+--text:#17243a;
+--border:#e5edf6;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f6fb;
-  color:#17243a;
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--light);
+color:var(--text);
 }
+a{text-decoration:none}
 header{
-  background:var(--bg);
-  color:white;
-  padding:18px 7%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+position:sticky;top:0;z-index:100;
+background:var(--bg);
+color:white;padding:16px 6%;
+display:flex;justify-content:space-between;
+align-items:center;gap:18px;flex-wrap:wrap;
+box-shadow:0 4px 18px #0002;
 }
-.logo{
-  font-size:23px;
-  font-weight:900;
-  color:#fff;
-}
+.logo{font-size:23px;font-weight:900;color:white}
 .logo span{color:var(--cyan)}
-nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{color:white;font-size:14px;transition:.2s}
+nav a:hover{color:var(--cyan)}
 select{
-  padding:9px 12px;
-  border-radius:8px;
-  border:1px solid #45617f;
-  background:#102746;
-  color:white;
+padding:9px 12px;border-radius:8px;
+border:1px solid #45617f;
+background:#102746;color:white;cursor:pointer;
 }
 .hero{
-  background:linear-gradient(125deg,#071a35,#124d88,#087c9c);
-  color:white;
-  text-align:center;
-  padding:85px 20px;
+background:linear-gradient(125deg,#071a35,#124d88,#087c9c);
+color:white;text-align:center;padding:100px 20px;
+position:relative;overflow:hidden;
 }
-.hero h1{font-size:clamp(32px,5vw,52px);margin:0 0 18px}
+.hero:before{
+content:"";position:absolute;width:300px;height:300px;
+border:1px solid #ffffff20;border-radius:50%;
+top:-150px;left:-80px;
+}
+.hero h1{font-size:clamp(32px,5vw,55px);margin:0 0 20px}
 .hero h1 span{color:#43e0e6}
 .hero p{
-  color:#d4e7fa;
-  font-size:18px;
-  line-height:1.9;
-  max-width:650px;
-  margin:0 auto 28px;
+color:#d4e7fa;font-size:18px;
+line-height:1.9;max-width:680px;margin:0 auto 30px;
 }
 .button{
-  display:inline-block;
-  background:var(--blue);
-  color:white;
-  padding:13px 25px;
-  border-radius:10px;
-  text-decoration:none;
-  font-weight:bold;
+display:inline-block;background:var(--blue);
+color:white;padding:14px 25px;border-radius:10px;
+font-weight:bold;transition:.25s;
 }
+.button:hover{background:#0868d5;transform:translateY(-3px)}
+.button.secondary{background:transparent;border:1px solid #ffffff70}
 .section{
-  padding:65px 7%;
-  max-width:1250px;
-  margin:auto;
+padding:70px 7%;max-width:1300px;margin:auto;
 }
-.section-title{text-align:center;margin-bottom:35px}
+.section-title{text-align:center;margin-bottom:38px}
 .section-title h2{font-size:30px;margin-bottom:10px}
-.section-title p{color:#718096}
+.section-title p{color:#718096;line-height:1.8}
+.stats{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:18px;margin-top:-35px;position:relative;z-index:2;
+padding:0 7%;
+}
+.stat{
+background:white;border-radius:15px;padding:24px;
+text-align:center;box-shadow:0 8px 25px #132b4810;
+}
+.stat strong{display:block;color:#1680d5;font-size:28px;margin-bottom:8px}
+.stat span{color:#718096;font-size:14px}
 .search{
-  display:block;
-  width:min(100%,500px);
-  margin:0 auto 35px;
-  padding:15px;
-  border:1px solid #dce4ef;
-  border-radius:12px;
-  font-size:16px;
-  outline-color:var(--blue);
+display:block;width:min(100%,550px);
+margin:0 auto 22px;padding:15px;
+border:1px solid #dce4ef;border-radius:12px;
+font-size:16px;outline-color:var(--blue);
+}
+.filters{
+display:flex;justify-content:center;gap:10px;
+flex-wrap:wrap;margin-bottom:35px;
+}
+.filter{
+padding:10px 18px;border:1px solid #dce4ef;
+border-radius:25px;background:white;color:#52647b;
+cursor:pointer;
+}
+.filter.active,.filter:hover{
+background:var(--blue);color:white;border-color:var(--blue);
 }
 .apps{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:24px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:24px;
 }
 .app{
-  background:white;
-  border:1px solid #e6edf5;
-  border-radius:18px;
-  padding:25px;
-  box-shadow:0 8px 28px #132b4810;
-  transition:.25s;
+background:white;border:1px solid var(--border);
+border-radius:18px;padding:25px;
+box-shadow:0 8px 28px #132b4810;
+transition:.25s;
 }
 .app:hover{transform:translateY(-5px);box-shadow:0 15px 35px #132b4820}
 .app-top{display:flex;align-items:center;gap:15px}
 .app-icon{
-  width:68px;height:68px;
-  border-radius:17px;
-  display:grid;place-items:center;
-  color:white;font-size:25px;font-weight:bold;
-  background:linear-gradient(135deg,#0878ed,#20cbd2);
+width:68px;height:68px;flex-shrink:0;
+border-radius:17px;display:grid;place-items:center;
+color:white;font-size:23px;font-weight:bold;
+background:linear-gradient(135deg,#0878ed,#20cbd2);
 }
 .app:nth-child(2) .app-icon{background:linear-gradient(135deg,#7139d5,#bd65ef)}
 .app:nth-child(3) .app-icon{background:linear-gradient(135deg,#07845f,#44c78e)}
-.app h3{margin:0 0 7px;font-size:19px}
+.app h3{margin:0 0 8px;font-size:17px}
 .tag{font-size:12px;color:#1680d5;font-weight:bold}
-.app p{color:#66758b;line-height:1.8;min-height:75px}
+.app p{color:#66758b;line-height:1.9;min-height:80px}
 .app-actions{display:flex;gap:10px;flex-wrap:wrap}
 .app-actions a{
-  padding:10px 14px;
-  border-radius:8px;
-  background:#eaf3ff;
-  color:#1268bd;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
+padding:11px 15px;border-radius:8px;
+background:#eaf3ff;color:#1268bd;
+font-size:13px;font-weight:bold;
 }
-.app-actions .soon{background:#f0f2f5;color:#788596}
+.app-actions a.download{
+background:var(--blue);color:white;
+}
+.app-actions a.disabled{
+background:#f0f2f5;color:#788596;
+pointer-events:none;
+}
+.features{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+.feature{
+background:white;padding:25px;border-radius:15px;
+border:1px solid var(--border);
+}
+.feature-icon{font-size:32px;margin-bottom:12px}
+.feature h3{margin:8px 0}
+.feature p{color:#718096;line-height:1.8}
 .about{
-  background:#eaf2fc;
-  border-radius:20px;
-  padding:35px;
-  text-align:center;
-  line-height:2;
+background:#eaf2fc;border-radius:20px;
+padding:40px;text-align:center;line-height:2;
 }
+.faq{max-width:850px;margin:auto}
+details{
+background:white;padding:18px 22px;
+border-radius:12px;margin-bottom:12px;
+border:1px solid var(--border);
+}
+summary{cursor:pointer;font-weight:bold}
+details p{color:#68778b;line-height:1.9}
+.policy{
+background:white;padding:30px;border-radius:15px;
+line-height:2;color:#53647a;
+}
+.contact{
+background:linear-gradient(125deg,#102746,#087c9c);
+color:white;text-align:center;border-radius:20px;padding:45px 20px;
+}
+.contact p{line-height:2;color:#d4e7fa}
+.contact a{color:#50e0e8}
 footer{
-  background:#071a35;
-  color:white;
-  text-align:center;
-  padding:35px 15px;
+background:#071a35;color:white;
+text-align:center;padding:38px 15px;
 }
-footer p{color:#a9bad2;font-size:14px}
-footer a{color:#50d9e5;text-decoration:none}
+footer p{color:#a9bad2;font-size:14px;line-height:1.8}
+footer a{color:#50d9e5;margin:5px 10px}
+.footer-links{margin:18px 0}
+#noResults{text-align:center;color:#718096;padding:25px}
 [hidden]{display:none!important}
+@media(max-width:700px){
+header{justify-content:center}
+nav{justify-content:center;gap:13px}
+.hero{padding:75px 18px}
+.section{padding:50px 5%}
+.about{padding:25px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">NOOR <span>TECHNOLOGY</span></div>
-  <nav>
-    <a href="#home" data-t="home">الرئيسية</a>
-    <a href="#apps" data-t="apps">التطبيقات</a>
-    <a href="#about" data-t="about">من نحن</a>
-    <a href="#contact" data-t="contact">اتصل بنا</a>
-    <select id="language" aria-label="Language">
-      <option value="ar">العربية</option>
-      <option value="fr">Français</option>
-      <option value="en">English</option>
-    </select>
-  </nav>
+<a href="#home" class="logo">NOOR <span>TECHNOLOGY</span></a>
+
+<nav>
+<a href="#home" data-t="home">الرئيسية</a>
+<a href="#apps" data-t="apps">التطبيقات</a>
+<a href="#features" data-t="features">المميزات</a>
+<a href="#about" data-t="about">من نحن</a>
+<a href="#contact" data-t="contact">اتصل بنا</a>
+<select id="language" aria-label="Language">
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</nav>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <h1 data-t="heroTitle">مرحباً بك في <span>NOOR TECHNOLOGY</span></h1>
-  <p data-t="heroDesc">
-    اكتشف تطبيقاتنا الرقمية وأدواتنا الذكية.
-    التكنولوجيا أصبحت أقرب إليك.
-  </p>
-  <a href="#apps" class="button" data-t="explore">اكتشف التطبيقات</a>
+<h1 data-t="heroTitle">مرحباً بك في <span>NOOR TECHNOLOGY</span></h1>
+<p data-t="heroDesc">
+اكتشف تطبيقاتنا الرقمية وأدواتنا الذكية.
+حلول تقنية مبتكرة تجعل التكنولوجيا أقرب إليك.
+</p>
+<a href="#apps" class="button" data-t="explore">اكتشف التطبيقات</a>
+<a href="#about" class="button secondary" data-t="learn">اكتشف منصتنا</a>
 </section>
 
+<div class="stats">
+<div class="stat"><strong>03</strong><span data-t="statApps">تطبيقات حالياً</span></div>
+<div class="stat"><strong>03</strong><span data-t="statLanguages">لغات مدعومة</span></div>
+<div class="stat"><strong>100%</strong><span data-t="statGoal">هدفنا رضا المستخدم</span></div>
+</div>
+
 <section class="section" id="apps">
-  <div class="section-title">
-    <h2 data-t="appsTitle">تطبيقاتنا</h2>
-    <p data-t="appsDesc">اكتشف حلولنا الرقمية في مكان واحد</p>
-  </div>
+<div class="section-title">
+<h2 data-t="appsTitle">تطبيقاتنا</h2>
+<p data-t="appsDesc">اكتشف حلولنا الرقمية في مكان واحد</p>
+</div>
 
-  <input class="search" id="search"
-    type="search"
-    placeholder="ابحث عن تطبيق..."
-    data-placeholder="search">
+<input class="search" id="search" type="search"
+placeholder="ابحث عن تطبيق..." data-placeholder="search">
 
-  <div class="apps" id="appList">
+<div class="filters">
+<button class="filter active" data-filter="all" data-t="all">الكل</button>
+<button class="filter" data-filter="energy" data-t="energy">الطاقة</button>
+<button class="filter" data-filter="tools" data-t="tools">الأدوات</button>
+<button class="filter" data-filter="education" data-t="education">التعليم</button>
+</div>
 
-    <article class="app" data-name="noor energy academy الطاقة">
-      <div class="app-top">
-        <div class="app-icon">NE</div>
-        <div>
-          <h3>NOOR ENERGY ACADEMY</h3>
-          <span class="tag" data-t="education">التعليم والطاقة</span>
-        </div>
-      </div>
-      <p data-t="app1">
-        تطبيق للتعلم واكتشاف الكهرباء والطاقة الشمسية والطاقة المتجددة.
-      </p>
-      <div class="app-actions">
-        <a href="#contact" class="soon" data-t="soon">رابط التحميل قريباً</a>
-      </div>
-    </article>
+<div class="apps" id="appList">
 
-    <article class="app" data-name="calc pro calculator حاسبة">
-      <div class="app-top">
-        <div class="app-icon">CP</div>
-        <div>
-          <h3>CALC PRO</h3>
-          <span class="tag" data-t="tools">الأدوات والحسابات</span>
-        </div>
-      </div>
-      <p data-t="app2">
-        أداة رقمية لتسهيل العمليات الحسابية والحسابات اليومية.
-      </p>
-      <div class="app-actions">
-        <a href="#contact" class="soon" data-t="soon">رابط التحميل قريباً</a>
-      </div>
-    </article>
+<article class="app" data-category="education energy"
+data-name="noor energy academy الطاقة الكهرباء solar">
+<div class="app-top">
+<div class="app-icon">NE</div>
+<div>
+<h3>NOOR ENERGY ACADEMY</h3>
+<span class="tag" data-t="educationEnergy">التعليم والطاقة</span>
+</div>
+</div>
+<p data-t="app1">
+تطبيق للتعلم واكتشاف الكهرباء والطاقة الشمسية والطاقة المتجددة.
+</p>
+<div class="app-actions">
+<a class="download" data-app="energy" href="#" data-t="download">تحميل التطبيق</a>
+<a href="#contact" data-t="details">التفاصيل</a>
+</div>
+</article>
 
-    <article class="app" data-name="renewable energy guide دليل الطاقة المتجددة">
-      <div class="app-top">
-        <div class="app-icon">RE</div>
-        <div>
-          <h3>RENEWABLE ENERGY GUIDE</h3>
-          <span class="tag" data-t="energy">الطاقة المتجددة</span>
-        </div>
-      </div>
-      <p data-t="app3">
-        دليلك للتعرف على الطاقة الشمسية والكهرباء ومصادر الطاقة النظيفة.
-      </p>
-      <div class="app-actions">
-        <a href="#contact" class="soon" data-t="soon">رابط التحميل قريباً</a>
-      </div>
-    </article>
+<article class="app" data-category="tools"
+data-name="calc pro calculator حاسبة حسابات">
+<div class="app-top">
+<div class="app-icon">CP</div>
+<div>
+<h3>CALC PRO</h3>
+<span class="tag" data-t="tools">الأدوات والحسابات</span>
+</div>
+</div>
+<p data-t="app2">
+أداة رقمية لتسهيل العمليات الحسابية والحسابات اليومية.
+</p>
+<div class="app-actions">
+<a class="download" data-app="calc" href="#" data-t="download">تحميل التطبيق</a>
+<a href="#contact" data-t="details">التفاصيل</a>
+</div>
+</article>
 
-  </div>
-  <p id="noResults" hidden style="text-align:center" data-t="noResults">
-    لم يتم العثور على تطبيق.
-  </p>
+<article class="app" data-category="education energy"
+data-name="renewable energy guide دليل الطاقة المتجددة">
+<div class="app-top">
+<div class="app-icon">RE</div>
+<div>
+<h3>RENEWABLE ENERGY GUIDE</h3>
+<span class="tag" data-t="energy">الطاقة المتجددة</span>
+</div>
+</div>
+<p data-t="app3">
+دليلك للتعرف على الطاقة الشمسية والكهرباء ومصادر الطاقة النظيفة.
+</p>
+<div class="app-actions">
+<a class="download" data-app="renewable" href="#" data-t="download">تحميل التطبيق</a>
+<a href="#contact" data-t="details">التفاصيل</a>
+</div>
+</article>
+
+</div>
+
+<p id="noResults" hidden data-t="noResults">لم يتم العثور على تطبيق.</p>
+</section>
+
+<section class="section" id="features">
+<div class="section-title">
+<h2 data-t="featuresTitle">لماذا NOOR TECHNOLOGY؟</h2>
+<p data-t="featuresDesc">نسعى إلى تقديم تجربة رقمية سهلة ومفيدة</p>
+</div>
+
+<div class="features">
+<div class="feature">
+<div class="feature-icon">📱</div>
+<h3 data-t="feature1Title">تطبيقات متنوعة</h3>
+<p data-t="feature1Desc">مجموعة من التطبيقات والأدوات الرقمية في مجالات مختلفة.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🌍</div>
+<h3 data-t="feature2Title">ثلاث لغات</h3>
+<p data-t="feature2Desc">استمتع باستخدام المنصة بالعربية والفرنسية والإنجليزية.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">⚡</div>
+<h3 data-t="feature3Title">سهولة الاستخدام</h3>
+<p data-t="feature3Desc">واجهة واضحة وتصميم مناسب لمختلف الأجهزة.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🔒</div>
+<h3 data-t="feature4Title">تجربة موثوقة</h3>
+<p data-t="feature4Desc">نهتم بتقديم معلومات واضحة وروابط تحميل رسمية عند توفرها.</p>
+</div>
+</div>
 </section>
 
 <section class="section" id="about">
-  <div class="about">
-    <h2 data-t="aboutTitle">من نحن؟</h2>
-    <p data-t="aboutDesc">
-      NOOR TECHNOLOGY منصة تهتم بتقديم التطبيقات والأدوات الرقمية
-      لمساعدة المستخدمين على اكتشاف حلول تقنية مفيدة وسهلة الاستخدام.
-    </p>
-  </div>
+<div class="about">
+<h2 data-t="aboutTitle">من نحن؟</h2>
+<p data-t="aboutDesc">
+NOOR TECHNOLOGY منصة تهتم بتقديم التطبيقات والأدوات الرقمية
+لمساعدة المستخدمين على اكتشاف حلول تقنية مفيدة وسهلة الاستخدام.
+هدفنا هو جعل التكنولوجيا متاحة للجميع.
+</p>
+</div>
 </section>
+
+<section class="section" id="faq">
+<div class="section-title">
+<h2 data-t="faqTitle">الأسئلة الشائعة</h2>
+<p data-t="faqDesc">إجابات عن بعض الأسئلة التي قد تهمك</p>
+</div>
+
+<div class="faq">
+<details>
+<summary data-t="q1">ما هي NOOR TECHNOLOGY؟</summary>
+<p data-t="a1">منصة رقمية تعرض تطبيقات وأدوات من تطوير NOOR TECHNOLOGY.</p>
+</details>
+<details>
+<summary data-t="q2">كيف يمكن تحميل التطبيقات؟</summary>
+<p data-t="a2">اختر التطبيق واضغط على زر التحميل عندما يكون رابط APK متاحاً.</p>
+</details>
+<details>
+<summary data-t="q3">هل التطبيقات مجانية؟</summary>
+<p data-t="a3">تعتمد شروط الاستخدام والتكلفة على كل تطبيق، وسيتم توضيحها في صفحة التطبيق.</p>
+</details>
+<details>
+<summary data-t="q4">هل الموقع يعمل على الهاتف؟</summary>
+<p data-t="a4">نعم، الموقع متجاوب مع الهواتف والأجهزة اللوحية والحواسيب.</p>
+</details>
+</div>
+</section>
+
+<section class="section" id="privacy">
+<div class="section-title">
+<h2 data-t="privacyTitle">سياسة الخصوصية</h2>
+</div>
+<div class="policy">
+<p data-t="privacyDesc">
+تحترم NOOR TECHNOLOGY خصوصية زوار الموقع.
+لا يطلب الموقع إنشاء حساب لمجرد تصفح التطبيقات.
+قد يتم جمع معلومات تقنية أساسية بواسطة خدمات الاستضافة أو الخدمات الخارجية المستخدمة.
+نوصي بمراجعة سياسات الخصوصية الخاصة بكل تطبيق قبل استخدامه.
+للاستفسار حول الخصوصية، يرجى التواصل معنا عبر البريد الإلكتروني.
+</p>
+</div>
+</section>
+
+<section class="section" id="terms">
+<div class="section-title">
+<h2 data-t="termsTitle">شروط الاستخدام</h2>
+</div>
+<div class="policy">
+<p data-t="termsDesc">
+باستخدام هذا الموقع، يوافق الزائر على استخدام المحتوى بطريقة قانونية.
+يجب تحميل التطبيقات من الروابط الرسمية المتاحة فقط.
+تحتفظ NOOR TECHNOLOGY بحق تحديث محتوى الموقع والتطبيقات.
+لا يجوز إعادة نشر التطبيقات أو تعديلها دون إذن أصحاب الحقوق.
+</p>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="contact">
+<h2 data-t="contactTitle">تواصل معنا</h2>
+<p data-t="contactDesc">
+هل لديك سؤال أو اقتراح؟ يسعدنا التواصل معك.
+</p>
+<a href="mailto:contact@noortechnology.com">
+contact@noortechnology.com
+</a>
+</div>
+</section>
+
 </main>
 
-<footer id="contact">
-  <h2>NOOR TECHNOLOGY</h2>
-  <p data-t="footer">التكنولوجيا لخدمة الجميع</p>
-  <p>© <span id="year"></span> NOOR TECHNOLOGY</p>
-  <a href="mailto:contact@noortechnology.com" data-t="contactUs">تواصل معنا</a>
+<footer>
+<h2>NOOR <span style="color:#21c8d8">TECHNOLOGY</span></h2>
+<p data-t="footer">التكنولوجيا لخدمة الجميع</p>
+
+<div class="footer-links">
+<a href="#home" data-t="home">الرئيسية</a>
+<a href="#apps" data-t="apps">التطبيقات</a>
+<a href="#privacy" data-t="privacyTitle">الخصوصية</a>
+<a href="#terms" data-t="termsTitle">الشروط</a>
+<a href="#contact" data-t="contact">اتصل بنا</a>
+</div>
+
+<p>© <span id="year"></span> NOOR TECHNOLOGY. All Rights Reserved.</p>
 </footer>
 
 <script>
-const translations={
- ar:{
-  home:"الرئيسية",apps:"التطبيقات",about:"من نحن",contact:"اتصل بنا",
-  heroTitle:'مرحباً بك في <span>NOOR TECHNOLOGY</span>',
-  heroDesc:"اكتشف تطبيقاتنا الرقمية وأدواتنا الذكية. التكنولوجيا أصبحت أقرب إليك.",
-  explore:"اكتشف التطبيقات",appsTitle:"تطبيقاتنا",
-  appsDesc:"اكتشف حلولنا الرقمية في مكان واحد",
-  search:"ابحث عن تطبيق...",education:"التعليم والطاقة",
-  tools:"الأدوات والحسابات",energy:"الطاقة المتجددة",
-  app1:"تطبيق للتعلم واكتشاف الكهرباء والطاقة الشمسية والطاقة المتجددة.",
-  app2:"أداة رقمية لتسهيل العمليات الحسابية والحسابات اليومية.",
-  app3:"دليلك للتعرف على الطاقة الشمسية والكهرباء ومصادر الطاقة النظيفة.",
-  soon:"رابط التحميل قريباً",aboutTitle:"من نحن؟",
-  aboutDesc:"NOOR TECHNOLOGY منصة تهتم بتقديم التطبيقات والأدوات الرقمية لمساعدة المستخدمين على اكتشاف حلول تقنية مفيدة وسهلة الاستخدام.",
-  footer:"التكنولوجيا لخدمة الجميع",contactUs:"تواصل معنا",
-  noResults:"لم يتم العثور على تطبيق."
- },
- fr:{
-  home:"Accueil",apps:"Applications",about:"À propos",contact:"Contact",
-  heroTitle:'Bienvenue chez <span>NOOR TECHNOLOGY</span>',
-  heroDesc:"Découvrez nos applications numériques et nos outils intelligents.",
-  explore:"Découvrir les applications",appsTitle:"Nos applications",
-  appsDesc:"Découvrez nos solutions numériques au même endroit",
-  search:"Rechercher une application...",education:"Éducation et énergie",
-  tools:"Outils et calculs",energy:"Énergies renouvelables",
-  app1:"Une application pour découvrir l'électricité et l'énergie solaire.",
-  app2:"Un outil numérique pour faciliter les calculs quotidiens.",
-  app3:"Un guide sur l'énergie solaire, l'électricité et les énergies propres.",
-  soon:"Téléchargement bientôt disponible",aboutTitle:"À propos",
-  aboutDesc:"NOOR TECHNOLOGY propose des applications et des outils numériques utiles et faciles à utiliser.",
-  footer:"La technologie au service de tous",contactUs:"Contactez-nous",
-  noResults:"Aucune application trouvée."
- },
- en:{
-  home:"Home",apps:"Apps",about:"About",contact:"Contact",
-  heroTitle:'Welcome to <span>NOOR TECHNOLOGY</span>',
-  heroDesc:"Discover our digital applications and smart tools.",
-  explore:"Explore apps",appsTitle:"Our Applications",
-  appsDesc:"Discover our digital solutions in one place",
-  search:"Search for an app...",education:"Education and Energy",
-  tools:"Tools and Calculations",energy:"Renewable Energy",
-  app1:"Learn about electricity, solar energy and renewable energy.",
-  app2:"A digital tool for everyday calculations.",
-  app3:"Your guide to solar power, electricity and clean energy.",
-  soon:"Download link coming soon",aboutTitle:"About Us",
-  aboutDesc:"NOOR TECHNOLOGY offers useful and easy-to-use digital applications and tools.",
-  footer:"Technology for everyone",contactUs:"Contact us",
-  noResults:"No applications found."
- }
+// ========================================
+// روابط تحميل التطبيقات
+// أضف رابط APK الصحيح لكل تطبيق هنا
+// اترك القيمة فارغة إذا لم يكن التطبيق جاهزاً
+// ========================================
+
+const downloadLinks = {
+ energy: "",
+ calc: "",
+ renewable: ""
 };
+
+// ========================================
+// الترجمة
+// ========================================
+
+const translations={
+ar:{
+home:"الرئيسية",apps:"التطبيقات",features:"المميزات",
+about:"من نحن",contact:"اتصل بنا",
+heroTitle:'مرحباً بك في <span>NOOR TECHNOLOGY</span>',
+heroDesc:"اكتشف تطبيقاتنا الرقمية وأدواتنا الذكية. حلول تقنية مبتكرة تجعل التكنولوجيا أقرب إليك.",
+explore:"اكتشف التطبيقات",learn:"اكتشف منصتنا",
+statApps:"تطبيقات حالياً",statLanguages:"لغات مدعومة",
+statGoal:"هدفنا رضا المستخدم",
+appsTitle:"تطبيقاتنا",appsDesc:"اكتشف حلولنا الرقمية في مكان واحد",
+search:"ابحث عن تطبيق...",all:"الكل",
+education:"التعليم",educationEnergy:"التعليم والطاقة",
+tools:"الأدوات والحسابات",energy:"الطاقة المتجددة",
+app1:"تطبيق للتعلم واكتشاف الكهرباء والطاقة الشمسية والطاقة المتجددة.",
+app2:"أداة رقمية لتسهيل العمليات الحسابية والحسابات اليومية.",
+app3:"دليلك للتعرف على الطاقة الشمسية والكهرباء ومصادر الطاقة النظيفة.",
+download:"تحميل التطبيق",details:"التفاصيل",
+soon:"قريباً",noResults:"لم يتم العثور على تطبيق.",
+featuresTitle:"لماذا NOOR TECHNOLOGY؟",
+featuresDesc:"نسعى إلى تقديم تجربة رقمية سهلة ومفيدة",
+feature1Title:"تطبيقات متنوعة",feature1Desc:"مجموعة من التطبيقات والأدوات الرقمية في مجالات مختلفة.",
+feature2Title:"ثلاث لغات",feature2Desc:"استمتع باستخدام المنصة بالعربية والفرنسية والإنجليزية.",
+feature3Title:"سهولة الاستخدام",feature3Desc:"واجهة واضحة وتصميم مناسب لمختلف الأجهزة.",
+feature4Title:"تجربة موثوقة",feature4Desc:"نهتم بتقديم معلومات واضحة وروابط تحميل رسمية عند توفرها.",
+aboutTitle:"من نحن؟",
+aboutDesc:"NOOR TECHNOLOGY منصة تهتم بتقديم التطبيقات والأدوات الرقمية لمساعدة المستخدمين على اكتشاف حلول تقنية مفيدة وسهلة الاستخدام. هدفنا هو جعل التكنولوجيا متاحة للجميع.",
+faqTitle:"الأسئلة الشائعة",faqDesc:"إجابات عن بعض الأسئلة التي قد تهمك",
+q1:"ما هي NOOR TECHNOLOGY؟",a1:"منصة رقمية تعرض تطبيقات وأدوات من تطوير NOOR TECHNOLOGY.",
+q2:"كيف يمكن تحميل التطبيقات؟",a2:"اختر التطبيق واضغط على زر التحميل عندما يكون رابط APK متاحاً.",
+q3:"هل التطبيقات مجانية؟",a3:"تعتمد شروط الاستخدام والتكلفة على كل تطبيق، وسيتم توضيحها في صفحة التطبيق.",
+q4:"هل الموقع يعمل على الهاتف؟",a4:"نعم، الموقع متجاوب مع الهواتف والأجهزة اللوحية والحواسيب.",
+privacyTitle:"سياسة الخصوصية",
+privacyDesc:"تحترم NOOR TECHNOLOGY خصوصية زوار الموقع. لا يطلب الموقع إنشاء حساب لمجرد تصفح التطبيقات. قد يتم جمع معلومات تقنية أساسية بواسطة خدمات الاستضافة أو الخدمات الخارجية المستخدمة. نوصي بمراجعة سياسات الخصوصية الخاصة بكل تطبيق قبل استخدامه. للاستفسار حول الخصوصية، يرجى التواصل معنا عبر البريد الإلكتروني.",
+termsTitle:"شروط الاستخدام",
+termsDesc:"باستخدام هذا الموقع، يوافق الزائر على استخدام المحتوى بطريقة قانونية. يجب تحميل التطبيقات من الروابط الرسمية المتاحة فقط. تحتفظ NOOR TECHNOLOGY بحق تحديث محتوى الموقع والتطبيقات. لا يجوز إعادة نشر التطبيقات أو تعديلها دون إذن أصحاب الحقوق.",
+contactTitle:"تواصل معنا",
+contactDesc:"هل لديك سؤال أو اقتراح؟ يسعدنا التواصل معك.",
+footer:"التكنولوجيا لخدمة الجميع"
+},
+fr:{
+home:"Accueil",apps:"Applications",features:"Avantages",
+about:"À propos",contact:"Contact",
+heroTitle:'Bienvenue chez <span>NOOR TECHNOLOGY</span>',
+heroDesc:"Découvrez nos applications numériques et nos outils intelligents.",
+explore:"Découvrir les applications",learn:"Notre plateforme",
+statApps:"Applications",statLanguages:"Langues disponibles",
+statGoal:"Notre objectif : votre satisfaction",
+appsTitle:"Nos applications",appsDesc:"Découvrez nos solutions numériques",
+search:"Rechercher une application...",all:"Tout",
+education:"Éducation",educationEnergy:"Éducation et énergie",
+tools:"Outils et calculs",energy:"Énergies renouvelables",
+app1:"Une application pour découvrir l'électricité et l'énergie solaire.",
+app2:"Un outil numérique pour faciliter les calculs quotidiens.",
+app3:"Un guide sur l'énergie solaire, l'électricité et les énergies propres.",
+download:"Télécharger",details:"Détails",soon:"Bientôt disponible",
+noResults:"Aucune application trouvée.",
+featuresTitle:"Pourquoi NOOR TECHNOLOGY ?",
+featuresDesc:"Une expérience numérique simple et utile",
+feature1Title:"Applications variées",feature1Desc:"Des applications et outils numériques dans différents domaines.",
+feature2Title:"Trois langues",feature2Desc:"Utilisez la plateforme en arabe, français et anglais.",
+feature3Title:"Facilité d'utilisation",feature3Desc:"Une interface claire et adaptée à différents appareils.",
+feature4Title:"Expérience fiable",feature4Desc:"Des informations claires et des liens officiels lorsqu'ils sont disponibles.",
+aboutTitle:"À propos de nous",
+aboutDesc:"NOOR TECHNOLOGY est une plateforme qui propose des applications et outils numériques utiles et faciles à utiliser.",
+faqTitle:"Questions fréquentes",faqDesc:"Réponses à vos questions",
+q1:"Qu'est-ce que NOOR TECHNOLOGY ?",a1:"Une plateforme numérique présentant des applications et outils développés par NOOR TECHNOLOGY.",
+q2:"Comment télécharger les applications ?",a2:"Choisissez une application et utilisez le bouton de téléchargement lorsqu'un lien APK est disponible.",
+q3:"Les applications sont-elles gratuites ?",a3:"Les conditions et les coûts dépendent de chaque application.",
+q4:"Le site fonctionne-t-il sur mobile ?",a4:"Oui, le site est adapté aux téléphones, tablettes et ordinateurs.",
+privacyTitle:"Politique de confidentialité",
+privacyDesc:"NOOR TECHNOLOGY respecte la vie privée des visiteurs. La consultation du site ne nécessite pas de compte. Des données techniques peuvent être collectées par l'hébergement ou des services externes. Consultez les politiques de chaque application avant utilisation. Pour toute question, contactez-nous par e-mail.",
+termsTitle:"Conditions d'utilisation",
+termsDesc:"En utilisant ce site, le visiteur s'engage à respecter la loi. Téléchargez uniquement depuis les liens officiels. NOOR TECHNOLOGY peut mettre à jour le contenu du site et des applications. Toute reproduction ou modification non autorisée est interdite.",
+contactTitle:"Contactez-nous",
+contactDesc:"Une question ou une suggestion ? Contactez-nous.",
+footer:"La technologie au service de tous"
+},
+en:{
+home:"Home",apps:"Applications",features:"Features",
+about:"About",contact:"Contact",
+heroTitle:'Welcome to <span>NOOR TECHNOLOGY</span>',
+heroDesc:"Discover our digital applications and smart tools. Innovative solutions that bring technology closer to you.",
+explore:"Explore applications",learn:"Discover our platform",
+statApps:"Current applications",statLanguages:"Supported languages",
+statGoal:"Our goal: user satisfaction",
+appsTitle:"Our Applications",appsDesc:"Discover our digital solutions in one place",
+search:"Search for an application...",all:"All",
+education:"Education",educationEnergy:"Education and Energy",
+tools:"Tools and Calculations",energy:"Renewable Energy",
+app1:"Learn about electricity, solar energy and renewable energy.",
+app2:"A digital tool for everyday calculations.",
+app3:"Your guide to solar power, electricity and clean energy.",
+download:"Download App",details:"Details",soon:"Coming Soon",
+noResults:"No applications found.",
+featuresTitle:"Why NOOR TECHNOLOGY?",
+featuresDesc:"We aim to provide a simple and useful digital experience",
+feature1Title:"Various Applications",feature1Desc:"Digital applications and tools across different fields.",
+feature2Title:"Three Languages",feature2Desc:"Use the platform in Arabic, French and English.",
+feature3Title:"Easy to Use",feature3Desc:"A clear interface suitable for different devices.",
+feature4Title:"Reliable Experience",feature4Desc:"Clear information and official download links when available.",
+aboutTitle:"About Us",
+aboutDesc:"NOOR TECHNOLOGY is a platform offering useful and easy-to-use digital applications and tools. Our goal is to make technology accessible to everyone.",
+faqTitle:"Frequently Asked Questions",faqDesc:"Answers to common questions",
+q1:"What is NOOR TECHNOLOGY?",a1:"A digital platform featuring applications and tools developed by NOOR TECHNOLOGY.",
+q2:"How can I download applications?",a2:"Choose an application and click download when an APK link is available.",
+q3:"Are the applications free?",a3:"Terms and costs depend on each application.",
+q4:"Does the website work on mobile?",a4:"Yes, the website is responsive on phones, tablets and computers.",
+privacyTitle:"Privacy Policy",
+privacyDesc:"NOOR TECHNOLOGY respects visitors' privacy. No account is required to browse the website. Basic technical information may be collected by hosting or external services. Please review each application's privacy policy before use. Contact us by email for privacy questions.",
+termsTitle:"Terms of Use",
+termsDesc:"By using this website, visitors agree to use its content lawfully. Download applications only from official links. NOOR TECHNOLOGY may update website and application content. Unauthorized reproduction or modification is prohibited.",
+contactTitle:"Contact Us",
+contactDesc:"Have a question or suggestion? We would love to hear from you.",
+footer:"Technology for everyone"
+}
+};
+
+// ========================================
+// تغيير اللغة
+// ========================================
 
 const language=document.getElementById("language");
 
 function setLanguage(lang){
- const t=translations[lang]||translations.ar;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+const t=translations[lang]||translations.ar;
 
- document.querySelectorAll("[data-t]").forEach(el=>{
-  const key=el.dataset.t;
-  if(t[key]) el.innerHTML=t[key];
- });
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 
- document.querySelectorAll("[data-placeholder]").forEach(el=>{
-  const key=el.dataset.placeholder;
-  if(t[key]) el.placeholder=t[key];
- });
-}
-language.addEventListener("change",e=>setLanguage(e.target.value));
-
-document.getElementById("search").addEventListener("input",e=>{
- const query=e.target.value.toLowerCase().trim();
- let count=0;
- document.querySelectorAll(".app").forEach(app=>{
-  const visible=app.dataset.name.includes(query) ||
-    app.textContent.toLowerCase().includes(query);
-  app.hidden=!visible;
-  if(visible) count++;
- });
- document.getElementById("noResults").hidden=count!==0;
+document.querySelectorAll("[data-t]").forEach(el=>{
+const key=el.dataset.t;
+if(t[key])el.innerHTML=t[key];
 });
 
+document.querySelectorAll("[data-placeholder]").forEach(el=>{
+const key=el.dataset.placeholder;
+if(t[key])el.placeholder=t[key];
+});
+
+document.querySelectorAll(".filter").forEach(btn=>{
+if(btn.dataset.filter==="all")btn.textContent=t.all;
+});
+}
+
+language.addEventListener("change",e=>setLanguage(e.target.value));
+
+// ========================================
+// البحث والتصفية
+// ========================================
+
+let currentFilter="all";
+
+function filterApps(){
+const query=document.getElementById("search").value.toLowerCase().trim();
+let count=0;
+
+document.querySelectorAll(".app").forEach(app=>{
+const matchesSearch=
+app.dataset.name.toLowerCase().includes(query)||
+app.textContent.toLowerCase().includes(query);
+
+const categories=app.dataset.category.split(" ");
+const matchesFilter=
+currentFilter==="all"||categories.includes(currentFilter);
+
+const visible=matchesSearch&&matchesFilter;
+app.hidden=!visible;
+if(visible)count++;
+});
+
+document.getElementById("noResults").hidden=count!==0;
+}
+
+document.getElementById("search").addEventListener("input",filterApps);
+
+document.querySelectorAll(".filter").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+currentFilter=btn.dataset.filter;
+filterApps();
+});
+});
+
+// ========================================
+// تفعيل روابط التحميل تلقائياً
+// ========================================
+
+function setupDownloads(){
+document.querySelectorAll("[data-app]").forEach(link=>{
+const key=link.dataset.app;
+const url=downloadLinks[key];
+
+if(url&&url.startsWith("https://")){
+link.href=url;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.classList.remove("disabled");
+}else{
+link.href="#";
+link.classList.add("disabled");
+link.textContent=translations[language.value]?.soon||"قريباً";
+link.addEventListener("click",e=>e.preventDefault());
+}
+});
+}
+
 document.getElementById("year").textContent=new Date().getFullYear();
+
 setLanguage("ar");
+setupDownloads();
 </script>
+
 </body>
 </html>
-
-
-
-
-
-
